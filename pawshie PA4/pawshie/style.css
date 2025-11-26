@@ -1,0 +1,229 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .container {
+            display: grid;
+            grid-template-areas: 
+                "header"
+                "titulo"
+                "contenido"
+                "footer";
+            grid-template-columns: 1fr;
+            grid-template-rows: auto auto auto auto;
+            min-height: 100vh;
+        }
+
+        /* Banner animado */
+        .banner {
+            grid-area: header;
+            position: relative;
+            height: 300px;
+            overflow: hidden;
+        }
+
+        .banner img {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+        }
+
+        .banner img.active {
+            opacity: 1;
+        }
+
+        /* Sección título con degradado */
+        .titulo-section {
+            grid-area: titulo;
+            background: linear-gradient(135deg, #aed4ff 0%, #80d0ec 50%, #a8a8e8 100%);
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .titulo-section h1 {
+            color: #3b7da5;
+            font-size: 3rem;
+            font-weight: 700;
+            animation: latido 2s ease-in-out infinite;
+        }
+
+        @keyframes latido {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        /* Sección de contenido con fondo degradado compartido */
+        .contenido-section {
+            grid-area: contenido;
+            background: linear-gradient(135deg, #7ee8ca 0%, #80d0ec 50%, #a8a8e8 100%);
+            padding: 40px 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 0;
+        }
+
+        .destinos {
+            grid-column: 1;
+        }
+
+        .experiencias {
+            grid-column: 2;
+        }
+
+        .registro {
+            grid-column: 3;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 0 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .card h2 {
+            color: #2c3e50;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: #5a6c7d;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: block;
+        }
+
+        /* Formulario */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .btn-registrar {
+            background: #0d9dd7;
+            color: white;
+            padding: 12px 30px;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+            font-family: 'Montserrat', sans-serif;
+            transition: background 0.3s;
+        }
+
+        .btn-registrar:hover {
+            background: #0b7fb8;
+        }
+
+        /* Footer */
+        .footer {
+            grid-area: footer;
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+        }
+
+        .footer p {
+            margin: 10px 0;
+        }
+
+        .social-icons {
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 15px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-icons a:hover {
+            color: #7ee8ca;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .contenido-section {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .destinos {
+                grid-column: 1;
+            }
+
+            .experiencias {
+                grid-column: 2;
+            }
+
+            .registro {
+                grid-column: 1 / -1;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .contenido-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .destinos, .experiencias, .registro {
+                grid-column: 1;
+            }
+
+            .titulo-section h1 {
+                font-size: 2rem;
+            }
+
+            .card {
+                margin: 0 10px;
+            }
+
+            .banner {
+                height: 200px;
+            }
+        }
